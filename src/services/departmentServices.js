@@ -1,16 +1,45 @@
-import api from '../api/axiosInstance';
+import axios from 'axios';
 
-export const getDepartments = (filtro) => {
-    const filtrosLimpios = Object.fromEntries(
-        Object.entries(filtro).filter(([_, value]) => value !== '')
-    );
-    return api.get('/departments', {
-        params: filtrosLimpios 
-    });
+// La URL base de tu API (ajusta el puerto si es necesario)
+const API_URL = 'http://localhost:3000/api/departments'; 
 
+
+export const getDepartments = async (params = {}) => {
+    try {
+    
+        return await axios.get(API_URL, { params });
+    } catch (error) {
+        console.error("Error en getDepartments:", error);
+        throw error;
+    }
 };
 
-export const getDepartmentById = (id) => api.get(`/departments/${id}`);
-export const createDepartment = (departmentData) => api.post('/departments', departmentData);
-export const updateDepartment = (id, departmentData) => api.put(`/departments/${id}`, departmentData);
-export const deleteDepartment = (id) => api.delete(`/departments/${id}`);
+
+export const createDepartment = async (departmentData) => {
+    try {
+        return await axios.post(API_URL, departmentData);
+    } catch (error) {
+        console.error("Error en createDepartment:", error);
+        throw error;
+    }
+};
+
+
+export const deleteDepartment = async (id) => {
+    try {
+        return await axios.delete(`${API_URL}/${id}`);
+    } catch (error) {
+        console.error("Error en deleteDepartment:", error);
+        throw error;
+    }
+};
+
+
+export const updateDepartment = async (id, departmentData) => {
+    try {
+        return await axios.put(`${API_URL}/${id}`, departmentData);
+    } catch (error) {
+        console.error("Error en updateDepartment:", error);
+        throw error;
+    }
+};
